@@ -64,7 +64,7 @@ cd ppob
 ```sql
 -- Create database and user
 CREATE DATABASE ppob;
-CREATE USER postgres WITH PASSWORD 'rahasia';
+CREATE USER postgres WITH PASSWORD 'password';
 GRANT ALL PRIVILEGES ON DATABASE ppob TO postgres;
 
 -- Connect to the database
@@ -117,7 +117,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
-    password: rahasia
+    password: postgres
     driver-class-name: org.postgresql.Driver
 
     # HikariCP Connection Pool
