@@ -1,0 +1,99 @@
+spring:
+  profiles:
+    active: dev # Set to 'dev' for development, 'prod' for production
+
+  application:
+    name: PPOB
+
+  security:
+    secret: 6mDIZ6X2z26mkj3Z
+
+  # Server configuration
+  server:
+    port: 8080
+
+  # Database Configuration (PostgreSQL)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: rahasia
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      leak-detection-threshold: 60000
+      pool-name: HikariCP-PPOB
+      auto-commit: true
+      isolation-transaction: READ_COMMITTED
+
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: ppob
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+        use_sql_comments: true
+        type:
+          preferred_uuid_jdbc_type: CHAR
+
+  # Redis Configuration (disabled for now)
+  data:
+    redis:
+      repositories:
+        enabled: false # Set to true if Redis is used
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+  # Jackson Configuration for proper JSON handling
+  jackson:
+    time-zone: UTC
+    date-format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+    serialization:
+      write-dates-as-timestamps: false
+
+# Logging Configuration
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.example.ppob: DEBUG
+    com.zaxxer.hikari: DEBUG
+    org.springframework.jdbc: DEBUG
+    org.springframework.web.servlet.resource: ERROR
+    io.netty: WARN
+    sun.misc: WARN
+
+# Management endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,datasource
+  endpoint:
+    health:
+      show-details: always
+
+# api-docs
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+# JWT Configuration
+jwt:
+  secret: "axfSlAiRm7U7Fdw5Sr4qCzw5PAAdg8czK6AL3V4PHdD5M6GZekisF9eKt6CsGUot"
+  refresh-token-secret: "aJzlAiw18cEQ4iXeFbIpHpdjkjTNhYNm6zaF6C6miW/l9LO9H6FgUTfNfNuYxlsW"
+  access-token-expiration: 604800000 # 1 week
+  refresh-token-expiration: 604800000 # 7 days
